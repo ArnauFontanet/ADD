@@ -29,7 +29,7 @@ public class Eercicio2Repaso {
                 }
             }
 
-            System.out.println;
+            System.out.println();
             br.close();
 
         } catch (IOException e) {

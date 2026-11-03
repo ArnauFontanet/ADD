@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tienda>
+  <nombre>GameShop Barcelona</nombre>
+  <gerente>Pau Garcia</gerente>
+  <videojuegos>
+    <videojuego plataforma="PC"><titulo>Minecraft</titulo><precio>23.95</precio></videojuego>
+    <videojuego plataforma="PS5"><titulo>God of War</titulo><precio>69.99</precio></videojuego>
+    <videojuego plataforma="PC"><titulo>Valorant</titulo><precio>0.0</precio></videojuego>
+    <videojuego plataforma="Switch"><titulo>Zelda TOTK</titulo><precio>59.99</precio></videojuego>
+    <videojuego plataforma="PS5"><titulo>Spider-Man 2</titulo><precio>79.99</precio></videojuego>
+  </videojuegos>
+</tienda>

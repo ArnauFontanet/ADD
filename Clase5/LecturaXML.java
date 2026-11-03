@@ -6,7 +6,7 @@ public class LecturaXML
 {
     public static void main(String[] args) 
     {
-        File file = new File("car.xml");
+        File file = new File("./Clase5/car.xml");
         try
         {
             DocumentBuilderFactory fabrica = DocumentBuilderFactory.newInstance();

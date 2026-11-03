@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<reserva>
+  <nombre>Reserva Natural Delta del Ebro</nombre>
+  <responsable>Carles Mestres</responsable>
+  <animales>
+    <animal zona="sabana"><nombre>Leon</nombre><peso>190.5</peso></animal>
+    <animal zona="bosque"><nombre>Ciervo</nombre><peso>85.3</peso></animal>
+    <animal zona="sabana"><nombre>Elefante</nombre><peso>5200.0</peso></animal>
+    <animal zona="acuatica"><nombre>Delfin</nombre><peso>150.0</peso></animal>
+    <animal zona="bosque"><nombre>Zorro</nombre><peso>6.8</peso></animal>
+  </animales>
+</reserva>
