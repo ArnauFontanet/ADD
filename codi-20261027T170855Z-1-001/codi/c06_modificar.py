@@ -23,6 +23,14 @@ def alta_soci(cn, nom: str, email: str) -> int:
         return cur.lastrowid
 
 
+def alta_autor(cn, nom: str, pais: str) -> int:
+    """INSERT d'una fila. Retorna l'id que li ha donat AUTO_INCREMENT."""
+    with closing(cn.cursor()) as cur:
+        cur.execute("INSERT INTO autor (nom, pais) VALUES (%s, %s)", (nom, pais))
+        cn.commit()
+        return cur.lastrowid
+
+
 def alta_llibres(cn, llibres: list) -> int:
     """Moltes files d'un cop amb executemany(). Retorna quantes s'han inserit."""
     with closing(cn.cursor()) as cur:
@@ -62,22 +70,24 @@ def esborrar_autor(cn, autor_id: int) -> None:
 
 if __name__ == "__main__":
     with closing(connectar()) as cn:
-        nou = alta_soci(cn, "Pau Ferrer", "pau@exemple.cat")
-        print("INSERT   -> nou soci amb id", nou)
+        
+        #nou = alta_soci(cn, "Pau Ferrer", "pau@exemple.cat")
+        nou = alta_autor(cn, "Autor 1", "Catalunya")
+        #print("INSERT   -> nou soci amb id", nou)
 
-        n = alta_llibres(cn, [("El temps de les cireres", 1977, 2, 1),
-                              ("Les veus del Pamano", 2004, 1, 2)])
-        print("INSERT x2 -> files inserides:", n)
+        #n = alta_llibres(cn, [("El temps de les cireres", 1977, 2, 1),
+        #                      ("Les veus del Pamano", 2004, 1, 2)])
+        #print("INSERT x2 -> files inserides:", n)
 
-        print("UPDATE   -> email canviat?", canviar_email(cn, nou, "pau.f@exemple.cat"))
-        print("UPDATE   -> soci 999 existeix?", canviar_email(cn, 999, "x@x.cat"))
+        #print("UPDATE   -> email canviat?", canviar_email(cn, nou, "pau.f@exemple.cat"))
+        #print("UPDATE   -> soci 999 existeix?", canviar_email(cn, 999, "x@x.cat"))
 
-        esborrar_autor(cn, 1)
+        #esborrar_autor(cn, 1)
 
         # Neteja: deixem la BD com estava (criteri 2.9)
-        print("DELETE   -> soci esborrat?", esborrar_soci(cn, nou))
-        with closing(cn.cursor()) as cur:
-            cur.execute("DELETE FROM llibre WHERE titol IN (%s, %s)",
-                        ("El temps de les cireres", "Les veus del Pamano"))
-            cn.commit()
-            print("DELETE   -> llibres de prova esborrats:", cur.rowcount)
+        #print("DELETE   -> soci esborrat?", esborrar_soci(cn, nou))
+        #with closing(cn.cursor()) as cur:
+        #    cur.execute("DELETE FROM llibre WHERE titol IN (%s, %s)",
+        #                ("El temps de les cireres", "Les veus del Pamano"))
+        #    cn.commit()
+        #    print("DELETE   -> llibres de prova esborrats:", cur.rowcount)
